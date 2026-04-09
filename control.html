@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Center - Dual-Axis Solar Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="mission-nav">
+        <div class="nav-brand">SOLAR TRACKER MISSION CONTROL</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="simulation.html">Simulation</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="control.html" class="active">Control Center</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="applications.html">Applications</a></li>
+        </ul>
+        <div class="nav-status">
+            <span class="system-status active">●</span>
+            <span>LIVE</span>
+        </div>
+    </nav>
+
+    <main class="dashboard-grid">
+        <section class="panel panel-console" id="control-center">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Mission Operations</p>
+                    <h1>Control System Panel</h1>
+                </div>
+                <span class="panel-label">Interactive operations</span>
+            </div>
+
+            <div class="panel-body console-body">
+                <div class="console-group">
+                    <div class="console-section">
+                        <span class="section-label">Tracking Mode</span>
+                        <div class="toggle-group">
+                            <button id="auto-btn" class="toggle-button active">Automatic</button>
+                            <button id="manual-btn" class="toggle-button">Manual</button>
+                        </div>
+                    </div>
+
+                    <div class="console-section">
+                        <span class="section-label">Panel Position</span>
+                        <div class="status-display">
+                            <div>
+                                <span>Current Mode</span>
+                                <strong id="current-mode">Auto Tracking</strong>
+                            </div>
+                            <div>
+                                <span>Position</span>
+                                <strong id="panel-pos">H: 0°, V: 0°</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="console-section manual-section" id="manual-controls" style="display: none;">
+                        <span class="section-label">Manual Override</span>
+                        <div class="directional-controls">
+                            <button id="up-btn" class="directional-btn up">UP</button>
+                            <div class="horizontal">
+                                <button id="left-btn" class="directional-btn left">LEFT</button>
+                                <button id="center-btn" class="directional-btn center">CENTER</button>
+                                <button id="right-btn" class="directional-btn right">RIGHT</button>
+                            </div>
+                            <button id="down-btn" class="directional-btn down">DOWN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-telemetry">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Real-Time Metrics</p>
+                    <h2>System Telemetry</h2>
+                </div>
+                <span class="panel-label">Live engineering values</span>
+            </div>
+
+            <div class="panel-body telemetry-grid">
+                <article class="telemetry-card">
+                    <span>Panel Efficiency</span>
+                    <strong>0%</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Voltage Output</span>
+                    <strong>0 V</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Current Output</span>
+                    <strong>0 A</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Power Output</span>
+                    <strong>0 W</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Panel Temperature</span>
+                    <strong>0°C</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel panel-sensors">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Sensor Diagnostics</p>
+                    <h2>LDR Signal Strength</h2>
+                </div>
+                <span class="panel-label">Direction diagnostics</span>
+            </div>
+
+            <div class="panel-body sensor-body">
+                <div class="sensor-card">
+                    <span>North LDR</span>
+                    <div class="sensor-track"><div class="sensor-fill" style="width: 0%"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>East LDR</span>
+                    <div class="sensor-track"><div class="sensor-fill" style="width: 0%"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>South LDR</span>
+                    <div class="sensor-track"><div class="sensor-fill" style="width: 0%"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>West LDR</span>
+                    <div class="sensor-track"><div class="sensor-fill" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="control.js"></script>
+</body>
+</html>

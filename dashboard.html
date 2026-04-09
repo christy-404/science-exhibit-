@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dual-Axis Solar Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="mission-nav">
+        <div class="brand">☀ SOLAR TRACKER MISSION CONTROL</div>
+        <div class="nav-links">
+            <a href="index.html">Mission Overview</a>
+            <a href="simulation.html">Simulation</a>
+            <a href="dashboard.html" class="active">Telemetry</a>
+            <a href="control.html">Control Center</a>
+            <a href="research.html">Research</a>
+            <a href="applications.html">Applications</a>
+        </div>
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span class="status-text">SYSTEM ONLINE</span>
+        </div>
+    </nav>
+
+    <section id="dashboard">
+        <h1>Energy Monitoring Dashboard</h1>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Energy Output</h3>
+                <div class="value" id="energy-output">0 W</div>
+                <div class="bar" id="energy-bar"></div>
+            </div>
+            <div class="card">
+                <h3>Solar Efficiency</h3>
+                <div class="value" id="efficiency-value">0%</div>
+                <div class="bar" id="efficiency-bar"></div>
+            </div>
+            <div class="card">
+                <h3>Panel Alignment</h3>
+                <div class="value" id="alignment-value">0%</div>
+                <div class="bar" id="alignment-bar"></div>
+            </div>
+            <div class="card">
+                <h3>Sun Intensity</h3>
+                <div class="value" id="intensity-value">0%</div>
+                <div class="bar" id="intensity-bar"></div>
+            </div>
+        </div>
+        <div id="calculator">
+            <h2>Efficiency Calculator</h2>
+            <label>Sun Angle (°): <input type="number" id="sun-angle" value="45"></label>
+            <label>Panel Tilt Angle (°): <input type="number" id="panel-tilt" value="0"></label>
+            <button id="calc-btn">Calculate</button>
+            <div>Energy Capture: <span id="calc-result">0%</span></div>
+        </div>
+    </section>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

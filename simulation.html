@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation - Dual-Axis Solar Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <nav class="mission-nav">
+        <div class="nav-brand">SOLAR TRACKER MISSION CONTROL</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Mission Overview</a></li>
+            <li><a href="simulation.html" class="active">Simulation</a></li>
+            <li><a href="dashboard.html">Telemetry</a></li>
+            <li><a href="control.html">Control Center</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="applications.html">Applications</a></li>
+        </ul>
+        <div class="nav-status">
+            <span class="system-status active">●</span>
+            <span>LIVE</span>
+        </div>
+    </nav>
+
+    <main class="dashboard-grid">
+        <section class="panel panel-simulation">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Central Monitoring Display</p>
+                    <h1>Dual-Axis Solar Tracker Simulation</h1>
+                </div>
+                <span class="panel-label">Primary mission viewport</span>
+            </div>
+
+            <div class="panel-body simulation-body">
+                <div class="simulation-stage">
+                    <canvas id="threejs-canvas"></canvas>
+                    <div class="simulation-overlay">
+                        <div class="overlay-card">
+                            <span>Sun Azimuth</span>
+                            <strong id="display-sun-az">0°</strong>
+                        </div>
+                        <div class="overlay-card">
+                            <span>Sun Elevation</span>
+                            <strong id="display-sun-el">0°</strong>
+                        </div>
+                        <div class="overlay-card">
+                            <span>Tracker Status</span>
+                            <strong id="display-mode">Auto</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulation-controls">
+                    <div class="range-card">
+                        <label for="time-control">Solar Time</label>
+                        <div class="range-meta">
+                            <span id="time-display">12:00 PM</span>
+                        </div>
+                        <input type="range" id="time-control" min="0" max="1440" value="720">
+                    </div>
+                    <div class="status-strip">
+                        <div>
+                            <span>Tracker Azimuth</span>
+                            <strong id="panel-horiz">0°</strong>
+                        </div>
+                        <div>
+                            <span>Tracker Tilt</span>
+                            <strong id="panel-vert">0°</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-console">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Engineering Console</p>
+                    <h2>Control System</h2>
+                </div>
+                <span class="panel-label">Interactive operations</span>
+            </div>
+
+            <div class="panel-body console-body">
+                <div class="console-group">
+                    <div class="console-section">
+                        <span class="section-label">Tracking Mode</span>
+                        <div class="toggle-group">
+                            <button id="auto-btn" class="toggle-button active">Automatic</button>
+                            <button id="manual-btn" class="toggle-button">Manual</button>
+                        </div>
+                    </div>
+
+                    <div class="console-section">
+                        <span class="section-label">System Operations</span>
+                        <div class="action-buttons">
+                            <button id="start-btn" class="action-button accent">Start Simulation</button>
+                            <button id="stop-btn" class="action-button">Stop</button>
+                            <button id="reset-btn" class="action-button">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="console-section">
+                        <span class="section-label">Panel Rotation</span>
+                        <div class="slider-stack">
+                            <label>Horizontal Axis</label>
+                            <input id="horiz-slider" type="range" min="-90" max="90" value="0">
+                        </div>
+                        <div class="slider-stack">
+                            <label>Vertical Axis</label>
+                            <input id="vert-slider" type="range" min="-90" max="90" value="0">
+                        </div>
+                    </div>
+
+                    <div class="console-section manual-section">
+                        <span class="section-label">Manual Override</span>
+                        <div class="slider-stack">
+                            <label>Servo Azimuth</label>
+                            <input id="manual-azimuth" type="range" min="-90" max="90" value="0">
+                        </div>
+                        <div class="slider-stack">
+                            <label>Servo Tilt</label>
+                            <input id="manual-tilt" type="range" min="-90" max="90" value="0">
+                        </div>
+                        <div class="indicator-row">
+                            <div>
+                                <span>Manual Azimuth</span>
+                                <strong id="manual-az-display">0°</strong>
+                            </div>
+                            <div>
+                                <span>Manual Tilt</span>
+                                <strong id="manual-tilt-display">0°</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel-telemetry">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Real-Time Metrics</p>
+                    <h2>Panel Telemetry</h2>
+                </div>
+                <span class="panel-label">Live engineering values</span>
+            </div>
+
+            <div class="panel-body telemetry-grid">
+                <article class="telemetry-card">
+                    <span>Panel Efficiency</span>
+                    <strong id="telemetry-efficiency">0%</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Voltage Output</span>
+                    <strong id="telemetry-voltage">0 V</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Current Output</span>
+                    <strong id="telemetry-current">0 A</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Power Output</span>
+                    <strong id="telemetry-power">0 W</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Panel Temperature</span>
+                    <strong id="telemetry-temperature">0°C</strong>
+                </article>
+                <article class="telemetry-card">
+                    <span>Sun Angle</span>
+                    <strong id="telemetry-sun-angle">0°</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel panel-sensors">
+            <div class="panel-header">
+                <div>
+                    <p class="panel-kicker">Sensor Diagnostics</p>
+                    <h2>LDR Signal Strength</h2>
+                </div>
+                <span class="panel-label">Direction diagnostics</span>
+            </div>
+
+            <div class="panel-body sensor-body">
+                <div class="sensor-card">
+                    <span>North LDR</span>
+                    <div class="sensor-track"><div id="sensor-north" class="sensor-fill"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>East LDR</span>
+                    <div class="sensor-track"><div id="sensor-east" class="sensor-fill"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>South LDR</span>
+                    <div class="sensor-track"><div id="sensor-south" class="sensor-fill"></div></div>
+                </div>
+                <div class="sensor-card">
+                    <span>West LDR</span>
+                    <div class="sensor-track"><div id="sensor-west" class="sensor-fill"></div></div>
+                </div>
+            </div>
+            <div class="sensor-summary">
+                <span>Strongest Sun Direction</span>
+                <strong id="sun-direction">North</strong>
+            </div>
+        </section>
+    </main>
+
+    <script src="simulation.js"></script>
+</body>
+</html>
